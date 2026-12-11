@@ -51,18 +51,29 @@ export function buildReadableReport(data: AppData) {
 
     if (pharmacies.length === 0) continue
 
-    lines.push(`বাজার: ${market.name}`, '')
+    lines.push(
+      `*📍 বাজার: ${market.name}*`,
+      '━━━━━━━━━━━━━━━━━━',
+      ''
+    )
 
-    for (const pharmacy of pharmacies) {
-      lines.push(pharmacy.name)
+    pharmacies.forEach((pharmacy, index) => {
+      lines.push(
+        `*${String(index + 1).padStart(2, '0')}. ${pharmacy.name}*`
+      )
+
       if (pharmacy.owner.trim()) {
         lines.push(`মালিক: ${pharmacy.owner.trim()}`)
       }
+
       if (pharmacy.phone.trim()) {
         lines.push(pharmacy.phone.trim())
       }
+
       lines.push('')
-    }
+    })
+
+    lines.push('')
   }
 
   const ungrouped = data.pharmacies.filter(
@@ -70,18 +81,27 @@ export function buildReadableReport(data: AppData) {
   )
 
   if (ungrouped.length > 0) {
-    lines.push('অন্যান্য বাজার', '')
+    lines.push(
+      '*📍 অন্যান্য বাজার*',
+      '━━━━━━━━━━━━━━━━━━',
+      ''
+    )
 
-    for (const pharmacy of ungrouped) {
-      lines.push(pharmacy.name)
+    ungrouped.forEach((pharmacy, index) => {
+      lines.push(
+        `*${String(index + 1).padStart(2, '0')}. ${pharmacy.name}*`
+      )
+
       if (pharmacy.owner.trim()) {
         lines.push(`মালিক: ${pharmacy.owner.trim()}`)
       }
+
       if (pharmacy.phone.trim()) {
         lines.push(pharmacy.phone.trim())
       }
+
       lines.push('')
-    }
+    })
   }
 
   return lines.join('\n').trim()
